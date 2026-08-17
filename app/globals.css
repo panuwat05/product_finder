@@ -1,26 +1,225 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --background: #f1f5f9;
+  --foreground: #0f172a;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+* {
+  box-sizing: border-box;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html {
+  scroll-behavior: smooth;
 }
 
 body {
-  background: var(--background);
+  margin: 0;
+  background: linear-gradient(135deg, #eef2ff, #f8fafc);
   color: var(--foreground);
   font-family: Arial, Helvetica, sans-serif;
+}
+
+/* =========================
+   PRODUCT PAGE
+========================= */
+
+main {
+  min-height: 100vh;
+}
+
+/* =========================
+   H1
+========================= */
+
+h1 {
+  letter-spacing: -1px;
+}
+
+/* =========================
+   FORM
+========================= */
+
+form {
+  background: rgba(255, 255, 255, 0.95) !important;
+  border: 1px solid #e2e8f0;
+  border-radius: 20px !important;
+
+  box-shadow:
+    0 10px 30px rgba(15, 23, 42, 0.08),
+    0 2px 8px rgba(15, 23, 42, 0.04);
+
+  backdrop-filter: blur(10px);
+}
+
+/* Input */
+
+input,
+select {
+  transition: all 0.2s ease;
+}
+
+input:hover,
+select:hover {
+  border-color: #818cf8;
+}
+
+input:focus,
+select:focus {
+  outline: none;
+
+  border-color: #6366f1 !important;
+
+  box-shadow:
+    0 0 0 3px rgba(99, 102, 241, 0.15);
+}
+
+/* =========================
+   BUTTON
+========================= */
+
+button {
+  cursor: pointer;
+
+  transition:
+    transform 0.2s ease,
+    box-shadow 0.2s ease,
+    background 0.2s ease;
+}
+
+button:hover {
+  transform: translateY(-2px);
+
+  box-shadow:
+    0 8px 18px rgba(79, 70, 229, 0.25);
+}
+
+/* =========================
+   PRODUCT CARD
+========================= */
+
+ul:not([class]) {
+  list-style: none;
+}
+
+/* Card */
+
+li.rounded-2xl {
+  position: relative;
+
+  background: white;
+
+  border: 1px solid #e2e8f0 !important;
+
+  border-radius: 18px !important;
+
+  box-shadow:
+    0 4px 12px rgba(15, 23, 42, 0.05);
+
+  transition:
+    transform 0.25s ease,
+    box-shadow 0.25s ease,
+    border-color 0.25s ease;
+}
+
+li.rounded-2xl:hover {
+  transform: translateY(-6px);
+
+  border-color: #a5b4fc !important;
+
+  box-shadow:
+    0 18px 35px rgba(15, 23, 42, 0.12);
+}
+
+/* =========================
+   PRODUCT CATEGORY
+========================= */
+
+li.rounded-2xl p:first-child {
+  display: inline-block;
+
+  padding: 5px 10px;
+
+  border-radius: 999px;
+
+  background: #eef2ff;
+
+  color: #4338ca;
+
+  font-size: 0.75rem;
+
+  font-weight: 700;
+}
+
+/* =========================
+   PRICE
+========================= */
+
+li.rounded-2xl p:last-child {
+  color: #4f46e5;
+}
+
+/* =========================
+   PAGINATION
+========================= */
+
+nav[aria-label="Pagination"] a {
+  transition: all 0.2s ease;
+
+  font-weight: 600;
+}
+
+nav[aria-label="Pagination"] a:hover {
+  background: #eef2ff;
+
+  border-color: #818cf8;
+
+  color: #4338ca;
+
+  transform: translateY(-2px);
+}
+
+/* Active page */
+
+nav[aria-label="Pagination"]
+  a[aria-current="page"] {
+  background: #4f46e5 !important;
+
+  border-color: #4f46e5 !important;
+
+  color: white !important;
+
+  box-shadow:
+    0 6px 15px rgba(79, 70, 229, 0.25);
+}
+
+/* =========================
+   DISABLED PAGINATION
+========================= */
+
+nav[aria-label="Pagination"] span {
+  background: #e2e8f0;
+
+  color: #94a3b8;
+
+  cursor: not-allowed;
+}
+
+/* =========================
+   RESPONSIVE
+========================= */
+
+@media (max-width: 640px) {
+  main {
+    padding-left: 16px !important;
+    padding-right: 16px !important;
+  }
+
+  h1 {
+    font-size: 2rem !important;
+  }
+
+  form {
+    padding: 18px !important;
+  }
 }
